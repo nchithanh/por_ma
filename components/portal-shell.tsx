@@ -1,21 +1,23 @@
 "use client";
 
-import { Bell } from "lucide-react";
+import { Bell, Gift } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MaLogo } from "./logo";
+import { PromotionWelcomePopup } from "./promotion-welcome-popup";
 import {
   getUnreadNotificationCount,
   subscribePortalStore,
 } from "@/services/portal-repository";
 
-export type NavItem = { href: string; label: string };
+export type NavItem = { href: string; label: string; giftBadge?: boolean };
 
 const NAV: Record<"student" | "teacher", NavItem[]> = {
   student: [
     { href: "/student", label: "Tổng quan" },
     { href: "/student/learning", label: "Gói & Lớp" },
+    { href: "/student/promotions", label: "Ưu đãi", giftBadge: true },
     { href: "/student/schedule", label: "Lịch học" },
     { href: "/student/history", label: "Lịch sử" },
     { href: "/student/profile", label: "Hồ sơ" },
@@ -24,6 +26,7 @@ const NAV: Record<"student" | "teacher", NavItem[]> = {
     { href: "/teacher", label: "Tổng quan" },
     { href: "/teacher/schedule", label: "Lịch dạy" },
     { href: "/teacher/classes", label: "Lớp dạy" },
+    { href: "/teacher/promotions", label: "Ưu đãi", giftBadge: true },
     { href: "/teacher/profile", label: "Hồ sơ" },
   ],
 };
@@ -108,13 +111,23 @@ export function PortalShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition ${
+                  className={`relative block rounded-xl px-4 py-2.5 text-sm font-medium transition ${
                     active
                       ? "bg-[var(--ink)] text-white"
                       : "text-[var(--ink-soft)] hover:bg-[var(--surface)]"
                   }`}
                 >
                   {item.label}
+                  {item.giftBadge ? (
+                    <span
+                      className={`absolute -right-0.5 -top-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full shadow-sm ${
+                        active ? "bg-[#38bdf8] text-white" : "bg-[#e0f2fe] text-[#0284c7]"
+                      }`}
+                      aria-hidden
+                    >
+                      <Gift size={11} strokeWidth={2.4} />
+                    </span>
+                  ) : null}
                 </Link>
               );
             })}
@@ -145,7 +158,9 @@ export function PortalShell({
       {/* Mobile bottom tabs */}
       <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur md:hidden">
         <div
-          className={`grid gap-1 px-2 py-2 ${items.length === 5 ? "grid-cols-5" : "grid-cols-4"}`}
+          className={`grid gap-1 px-2 py-2 ${
+            items.length >= 6 ? "grid-cols-3" : items.length === 5 ? "grid-cols-5" : "grid-cols-4"
+          }`}
         >
           {items.map((item) => {
             const active = isActive(item.href);
@@ -153,16 +168,29 @@ export function PortalShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-xl py-2 text-center text-[11px] font-semibold transition ${
+                className={`relative rounded-xl py-2 text-center text-[11px] font-semibold transition ${
                   active ? "bg-[var(--ink)] text-white" : "text-[var(--muted)]"
                 }`}
               >
                 {item.label}
+                {item.giftBadge ? (
+                  <span
+                    className={`absolute right-1 top-0.5 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full ${
+                      active ? "bg-[#38bdf8] text-white" : "bg-[#e0f2fe] text-[#0284c7]"
+                    }`}
+                    aria-hidden
+                  >
+                    <Gift size={9} strokeWidth={2.6} />
+                  </span>
+                ) : null}
               </Link>
             );
           })}
+
         </div>
       </nav>
+
+      <PromotionWelcomePopup role={role} />
     </div>
   );
 }
