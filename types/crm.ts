@@ -5,6 +5,19 @@
 
 export type PortalRole = "student" | "teacher";
 
+/**
+ * Hạng thành viên theo point — layout demo.
+ * Ngưỡng lên hạng chưa chốt với studio (TODO); số mock không phải luật CRM.
+ */
+export type PortalMembershipTier = "member" | "loyal" | "vip";
+
+export interface PortalMembership {
+  tier: PortalMembershipTier;
+  points: number;
+  /** Point cần để lên hạng kế. `0` khi đã VIP. */
+  nextTierAt: number;
+}
+
 /** `classes.status` — `backend/context/crm/classes.md` */
 export type CrmClassStatus = "upcoming" | "ongoing" | "completed" | "cancelled";
 
@@ -107,6 +120,7 @@ export interface PortalStudentProfile {
   branch: string;
   level: "begin" | "inter" | "advance";
   computedStatus: CrmStudentComputedStatus;
+  membership: PortalMembership;
   activeSubscription: {
     id: string;
     skuName: string;

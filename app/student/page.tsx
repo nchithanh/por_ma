@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MembershipCard } from "@/components/membership-card";
 import { EmptyState, PageHeader, Section, StatCard, TonePill } from "@/components/ui";
 import { formatDateVi, weekRange, weekdayShort } from "@/lib/date";
 import { CLASS_STATUS, INSTALLMENT_STATUS, SUBSCRIPTION_STATUS } from "@/lib/status";
@@ -25,6 +26,8 @@ export default function StudentOverviewPage() {
         title={`Xin chào, ${initialStudentProfile.name}`}
         subtitle={`${initialStudentProfile.branch} · Mã ${initialStudentProfile.code}`}
       />
+
+      <MembershipCard membership={initialStudentProfile.membership} />
 
       {sub ? (
         <div className="card space-y-4 p-5">

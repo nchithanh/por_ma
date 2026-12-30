@@ -130,6 +130,12 @@ export const initialStudentProfile: PortalStudentProfile = {
   branch: "MA Dance · Quận 10",
   level: "begin",
   computedStatus: "active",
+  // Layout demo: HV mẫu đang Thân thiết. Ngưỡng 400 point lên VIP = TODO, chưa chốt với studio.
+  membership: {
+    tier: "loyal",
+    points: 240,
+    nextTierAt: 400,
+  },
   activeSubscription: {
     id: "sub-88",
     skuName: "Gói 12 buổi · Hip-hop Begin",

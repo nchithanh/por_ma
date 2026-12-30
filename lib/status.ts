@@ -7,6 +7,7 @@ import type {
   CrmStudentComputedStatus,
   CrmSubscriptionStatus,
   CrmTeacherStatus,
+  PortalMembershipTier,
 } from "@/types/crm";
 
 export type Tone = "success" | "warning" | "danger" | "info" | "violet" | "neutral";
@@ -69,6 +70,20 @@ export const TEACHER_STATUS: Record<CrmTeacherStatus, { label: string; tone: Ton
   on_leave: { label: "Tạm nghỉ", tone: "warning" },
   inactive: { label: "Ngừng dạy", tone: "neutral" },
 };
+
+/** Hạng thành viên demo — ngưỡng point TODO, chưa phải luật CRM. */
+export const MEMBERSHIP_TIER: Record<
+  PortalMembershipTier,
+  { label: string; tone: Tone; next: PortalMembershipTier | null }
+> = {
+  member: { label: "Thành viên", tone: "neutral", next: "loyal" },
+  loyal: { label: "Thân thiết", tone: "info", next: "vip" },
+  vip: { label: "VIP", tone: "warning", next: null },
+};
+
+export function formatPoints(n: number): string {
+  return `${n.toLocaleString("vi-VN")} point`;
+}
 
 /** Loại thông báo — `notifications.kind` */
 export const NOTIFICATION_KIND: Record<CrmNotificationKind, { label: string; tone: Tone }> = {

@@ -1,5 +1,5 @@
-import { SkeletonOverview } from "@/components/skeleton";
+import { SkeletonStudentOverview } from "@/components/skeleton";
 
 export default function Loading() {
-  return <SkeletonOverview />;
+  return <SkeletonStudentOverview />;
 }

@@ -21,12 +21,13 @@ npm run typecheck
 | Path | Vai trò |
 | --- | --- |
 | `app/login/` | Chọn vai trò (học viên / giáo viên) |
-| `app/student/` | Portal học viên: tổng quan, gói & lớp, **ưu đãi**, lịch học, lịch sử, hồ sơ |
+| `app/student/` | Portal học viên: tổng quan, gói & lớp, **ưu đãi**, lịch học, lịch sử, hồ sơ. Layout hạng thành viên + point (hardcode) |
 | `app/teacher/` | Portal giáo viên: tổng quan, lịch dạy, lớp, **ưu đãi**, hồ sơ, thông báo |
 | `components/` | Shell, UI primitives, logo, `promotions-view` |
 | `mocks/promotions.ts` | Hardcode ưu đãi/sự kiện (Winter Deal…) — chưa API |
 | `components/promotion-welcome-popup.tsx` | Popup Winter Deal mỗi lần vào cổng sau login |
 | `lib/mock-data.ts` | Data giả — thay bằng API khi nối |
+| `components/membership-card.tsx` | Card hạng + point trên tổng quan / hồ sơ học viên (demo) |
 
 ## Quy tắc
 

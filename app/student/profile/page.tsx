@@ -1,3 +1,4 @@
+import { MembershipCard } from "@/components/membership-card";
 import { Field, PageHeader, Section, TonePill } from "@/components/ui";
 import { formatDateVi } from "@/lib/date";
 import { HOLD_STATUS, STUDENT_COMPUTED_STATUS, SUBSCRIPTION_STATUS } from "@/lib/status";
@@ -25,6 +26,10 @@ export default function StudentProfilePage() {
             </div>
           </div>
         </div>
+      </Section>
+
+      <Section title="Thành viên">
+        <MembershipCard membership={s.membership} />
       </Section>
 
       {s.activeSubscription && (

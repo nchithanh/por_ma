@@ -5,11 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MaLogo } from "./logo";
+import { MembershipPills } from "./membership-card";
 import { PromotionWelcomePopup } from "./promotion-welcome-popup";
 import {
   getUnreadNotificationCount,
   subscribePortalStore,
 } from "@/services/portal-repository";
+import type { PortalMembership } from "@/types/crm";
 
 export type NavItem = { href: string; label: string; giftBadge?: boolean };
 
@@ -34,10 +36,12 @@ const NAV: Record<"student" | "teacher", NavItem[]> = {
 export function PortalShell({
   role,
   userName,
+  membership,
   children,
 }: {
   role: "student" | "teacher";
   userName: string;
+  membership?: PortalMembership;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -90,9 +94,20 @@ export function PortalShell({
                 )}
               </Link>
             )}
+            {role === "student" && membership ? (
+              <div className="sm:hidden">
+                <MembershipPills membership={membership} />
+              </div>
+            ) : null}
             <div className="hidden text-right leading-tight sm:block">
               <div className="text-sm font-semibold">{userName}</div>
-              <div className="text-xs text-[var(--muted)]">{roleLabel}</div>
+              {role === "student" && membership ? (
+                <div className="mt-1 flex justify-end">
+                  <MembershipPills membership={membership} />
+                </div>
+              ) : (
+                <div className="text-xs text-[var(--muted)]">{roleLabel}</div>
+              )}
             </div>
             <Link href="/login" className="btn-outline px-3 py-2 text-xs">
               Đăng xuất
